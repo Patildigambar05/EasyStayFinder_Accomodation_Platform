@@ -118,6 +118,10 @@ app.use("/" , userRouter);
 // app.all("*", (req , res , next) =>{
 //      next(new ExpressError(404 , "Page not found!"));
 // });
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
+
 
 app.use((err, req ,res , next) =>{
     let { statusCode =500 , message = "Something any error"} = err;
@@ -125,6 +129,7 @@ app.use((err, req ,res , next) =>{
     // res.status(statusCode).send(message);
 });
 
-app.listen(8080 , ()=>{
+const PORT = process.env.PORT || 8080;
+app.listen(PORT , ()=>{
     console.log("app is listening on port 8080");
 });
