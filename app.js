@@ -1,6 +1,15 @@
-if(process.env.NODE_ENV != "production"){
+if (process.env.NODE_ENV != "production") {
     require('dotenv').config();
 }
+
+// Global error handlers to surface uncaught exceptions/rejections during development
+process.on('uncaughtException', (err) => {
+    console.error('UNCAUGHT EXCEPTION:', err && err.stack ? err.stack : err);
+    // don't exit immediately in development - allow logs to flush
+});
+process.on('unhandledRejection', (reason, promise) => {
+    console.error('UNHANDLED REJECTION at:', promise, 'reason:', reason);
+});
 
 
 const express = require("express");
@@ -20,26 +29,47 @@ const User = require("./models/user.js");
 const listingRouter = require("./routes/listings.js");
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
+const bookingRouter = require("./routes/bookings.js");
+const notificationRouter = require("./routes/notifications.js");
+const adminRouter = require("./routes/admin.js");
+const apiRouter = require("./routes/api.js");
+const cron = require('node-cron');
+const { generateReviewSummariesForNewReviews } = require('./utils/aiReviewSummary');
+const dbUrl = process.env.ATLASDB_URL || "mongodb://127.0.0.1:27017/wanderlust";
+const localDbUrl = "mongodb://127.0.0.1:27017/wanderlust";
 
-const dbUrl = process.env.ATLASDB_URL;
-
-main().then(() =>{
-    console.log("connected to DB");
-})
-.catch((err) =>{
-    console.log(err);
-})
+main().catch((err) => {
+    console.log("DB startup error:", err);
+});
 
 async function main() {
-  await mongoose.connect(dbUrl);
+    try {
+        await mongoose.connect(dbUrl, {
+            serverSelectionTimeoutMS: 5000,
+        });
+        console.log("connected to DB");
+    } catch (err) {
+        console.log("Primary MongoDB connection failed:", err && err.message ? err.message : err);
+
+        if (dbUrl !== localDbUrl) {
+            console.log("Falling back to local MongoDB at 127.0.0.1:27017/wanderlust");
+            await mongoose.connect(localDbUrl, {
+                serverSelectionTimeoutMS: 5000,
+            });
+            console.log("connected to local DB");
+        } else {
+            throw err;
+        }
+    }
 }
 
-app.set("view engine" , "ejs");
-app.set("views" , path.join( __dirname , "views"));
-app.use(express.urlencoded({ extended : true}));
-app.use(methodOverride("_method"));
-app.engine("ejs" , ejsMate);
-app.use(express.static(path.join(__dirname ,"/public")));
+app.engine('ejs', ejsMate);
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+app.use(methodOverride('_method'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, "public")));
 
 
 const store = MongoStore.create({
@@ -47,10 +77,10 @@ const store = MongoStore.create({
     crypto: {
         secret: process.env.SECRET,
     },
-    touchAfter: 24*3600,
+    touchAfter: 24 * 3600,
 });
 
-store.on("error" , (err)=>{
+store.on("error", (err) => {
     console.log("ERROR in MONGO SESSION STORE", err);
 });
 
@@ -59,10 +89,10 @@ const sessionOptions = {
     secret: process.env.SECRET,
     resave: false,
     saveUninitialized: true,
-    cookie:{
-    expires: Date.now() + 1000*60*60*24*7,
-    maxAge: 1000*60*60*24*7,
-    httpOnly: true,
+    cookie: {
+        expires: Date.now() + 1000 * 60 * 60 * 24 * 7,
+        maxAge: 1000 * 60 * 60 * 24 * 7,
+        httpOnly: true,
     }
 }
 
@@ -78,7 +108,7 @@ passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
-app.use((req ,res, next) =>{
+app.use((req, res, next) => {
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
     res.locals.currUser = req.user;
@@ -95,9 +125,14 @@ app.use((req ,res, next) =>{
 //     res.send(registeredUser);
 // })
 
-app.use("/listings" , listingRouter);
+app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
-app.use("/" , userRouter);
+app.use("/listings/:id/bookings", bookingRouter);
+app.use("/bookings", bookingRouter);
+app.use("/notifications", notificationRouter);
+app.use('/admin', adminRouter);
+app.use("/api", apiRouter);
+app.use("/", userRouter);
 
 // app.get("/testListing" , async (req ,res) =>{
 
@@ -119,17 +154,28 @@ app.use("/" , userRouter);
 //      next(new ExpressError(404 , "Page not found!"));
 // });
 app.get("/", (req, res) => {
-  res.redirect("/listings");
+    res.redirect("/listings");
 });
 
 
-app.use((err, req ,res , next) =>{
-    let { statusCode =500 , message = "Something any error"} = err;
-    res.render("error.ejs" , { message });
+app.use((err, req, res, next) => {
+    let { statusCode = 500, message = "Something any error" } = err;
+    res.render("error.ejs", { message });
     // res.status(statusCode).send(message);
 });
 
+cron.schedule('0 2 * * *', async () => {
+    console.log('Running nightly listing AI review-summary refresh job');
+    try {
+        const result = await generateReviewSummariesForNewReviews();
+        console.log(`Nightly summary refresh completed. Processed ${result.processed} listing(s)`);
+    } catch (err) {
+        console.error('Nightly listing AI review-summary refresh job failed:', err);
+    }
+});
+
 const PORT = process.env.PORT || 8080;
-app.listen(PORT , ()=>{
+app.listen(PORT, () => {
     console.log("app is listening on port 8080");
 });
+

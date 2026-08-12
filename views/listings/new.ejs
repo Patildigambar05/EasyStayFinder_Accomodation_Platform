@@ -4,7 +4,7 @@
 <body>
     <br>
     <h2>Create new Listing  </h2>
-    <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+    <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data" onsubmit="console.log('Form submitted'); console.log('Form data:', new FormData(this));">
         <div class="mb-3">
             <label for="title" class="form-label">Title</label>
             <input type="text" name="listing[title]" placeholder="Add a catcty title" class="form-control" required/>
@@ -35,6 +35,126 @@
             <label for="location" class="form-label">Location</label>
             <input type="text" name="listing[location]" placeholder="Mumbai, Maharashtra" class="form-control" required>
             <div class="invalid-feedback">location should be valid</div>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Categories</label>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="beach" id="beach">
+                        <label class="form-check-label" for="beach">Beach</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="mountain" id="mountain">
+                        <label class="form-check-label" for="mountain">Mountain</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="city" id="city">
+                        <label class="form-check-label" for="city">City</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="countryside" id="countryside">
+                        <label class="form-check-label" for="countryside">Countryside</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="lake" id="lake">
+                        <label class="form-check-label" for="lake">Lake</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="forest" id="forest">
+                        <label class="form-check-label" for="forest">Forest</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="desert" id="desert">
+                        <label class="form-check-label" for="desert">Desert</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="island" id="island">
+                        <label class="form-check-label" for="island">Island</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Amenities</label>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="wifi" id="wifi">
+                        <label class="form-check-label" for="wifi">WiFi</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="pool" id="pool">
+                        <label class="form-check-label" for="pool">Pool</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="parking" id="parking">
+                        <label class="form-check-label" for="parking">Parking</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="kitchen" id="kitchen">
+                        <label class="form-check-label" for="kitchen">Kitchen</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="ac" id="ac">
+                        <label class="form-check-label" for="ac">Air Conditioning</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="tv" id="tv">
+                        <label class="form-check-label" for="tv">TV</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="washer" id="washer">
+                        <label class="form-check-label" for="washer">Washer</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="gym" id="gym">
+                        <label class="form-check-label" for="gym">Gym</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="fireplace" id="fireplace">
+                        <label class="form-check-label" for="fireplace">Fireplace</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="hot_tub" id="hot_tub">
+                        <label class="form-check-label" for="hot_tub">Hot Tub</label>
+                    </div>
+                </div>
+            </div>
         </div>
        
         <button class="btn btn-dark add-btn mt-3">Add</button>

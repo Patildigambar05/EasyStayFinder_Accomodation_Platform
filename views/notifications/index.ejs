@@ -1,0 +1,23 @@
+<%- layout("layouts/boilerplate") %>
+<div class="container mt-3">
+    <h1>My Notifications</h1>
+    <% if(notifications.length === 0) { %>
+        <p>No notifications found.</p>
+    <% } else { %>
+        <div class="list-group">
+            <% notifications.forEach(notification => { %>
+                <div class="list-group-item <%= !notification.read ? 'list-group-item-info' : '' %>">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1"><%= notification.content %></h5>
+                        <small><%= notification.createdAt.toLocaleDateString() %></small>
+                    </div>
+                    <% if(!notification.read) { %>
+                        <form action="/notifications/<%= notification._id %>/read" method="POST" class="mt-2">
+                            <button class="btn btn-sm btn-outline-primary">Mark as Read</button>
+                        </form>
+                    <% } %>
+                </div>
+            <% }) %>
+        </div>
+    <% } %>
+</div>

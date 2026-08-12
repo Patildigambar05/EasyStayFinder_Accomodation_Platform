@@ -1,0 +1,55 @@
+<% layout('/layouts/boilerplate') %>
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body text-center">
+          <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center mb-2" style="width:80px;height:80px;font-size:28px;">
+            <%= user.username ? user.username.charAt(0).toUpperCase() : (user.firstName ? user.firstName.charAt(0).toUpperCase() : 'U') %>
+          </div>
+          <h4><%= user.firstName %> <%= user.lastName %></h4>
+          <p class="text-muted"><%= user.email %></p>
+          <p><strong>Role:</strong> <%= user.role %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <% if(bookings && bookings.length > 0) { %>
+        <h3>My Bookings</h3>
+        <div class="row">
+          <% bookings.forEach(b => { %>
+            <div class="col-md-12 mb-3">
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title"><a href="/listings/<%= b.listing._id %>"><%= b.listing.title %></a></h5>
+                  <p>Check-in: <%= b.checkIn.toLocaleDateString() %> | Check-out: <%= b.checkOut.toLocaleDateString() %></p>
+                  <p>Total: $<%= b.totalPrice %> | Status: <%= b.status %></p>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } else if(listings && listings.length > 0) { %>
+        <h3>My Homes</h3>
+        <div class="row">
+          <% listings.forEach(l => { %>
+            <div class="col-md-6 mb-3">
+              <div class="card h-100">
+                <% if(l.image && l.image.url) { %>
+                  <img src="<%= l.image.url %>" class="card-img-top" alt="<%= l.title %>">
+                <% } %>
+                <div class="card-body">
+                  <h5 class="card-title"><a href="/listings/<%= l._id %>"><%= l.title %></a></h5>
+                  <p class="card-text"><%= l.description.substring(0, 120) %>...</p>
+                  <a href="/listings/<%= l._id %>/edit" class="btn btn-outline-secondary btn-sm">Edit</a>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="alert alert-info">No bookings or homes found yet.</div>
+      <% } %>
+    </div>
+  </div>
+</div>

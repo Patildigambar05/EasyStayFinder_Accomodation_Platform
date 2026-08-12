@@ -1,0 +1,27 @@
+<% layout('/layouts/boilerplate') %>
+<div class="container mt-4">
+  <h2>Bookings for My Homes</h2>
+  <% if(!bookings || bookings.length === 0) { %>
+    <div class="alert alert-info">No bookings found for your homes.</div>
+  <% } else { %>
+    <div class="row">
+      <% bookings.forEach(b => { %>
+        <div class="col-md-12 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="/listings/<%= b.listing._id %>"><%= b.listing.title %></a></h5>
+              <p>Guest: <%= b.user.username || (b.user.firstName + ' ' + b.user.lastName) %></p>
+              <p>Check-in: <%= b.checkIn.toLocaleDateString() %> | Check-out: <%= b.checkOut.toLocaleDateString() %></p>
+              <p>Total: $<%= b.totalPrice %> | Status: <%= b.status %></p>
+              <% if(b.status === 'pending') { %>
+                <form action="/listings/<%= b.listing._id %>/bookings/<%= b._id %>/confirm" method="POST" class="d-inline">
+                  <button class="btn btn-success btn-sm">Confirm</button>
+                </form>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>

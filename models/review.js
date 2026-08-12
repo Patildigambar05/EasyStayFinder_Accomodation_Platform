@@ -6,7 +6,7 @@ const reviewSchema = new Schema({
     rating:{
         type: Number,
         min: 1,
-        mx: 5,
+        max: 5,
     },
     createdAt: {
         type: Date,
@@ -15,6 +15,11 @@ const reviewSchema = new Schema({
     author : {
         type: Schema.Types.ObjectId,
         ref: "User",
+    },
+    listing: {
+        type: Schema.Types.ObjectId,
+        ref: "Listing",
+        required: true
     }
 });
 

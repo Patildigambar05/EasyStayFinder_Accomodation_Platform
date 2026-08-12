@@ -6,10 +6,12 @@ module.exports.listingSchema = Joi.object({
         description : Joi.string().required(),
         location : Joi.string().required(),
         country : Joi.string().required(),
-        price : Joi.string().required().min(0),
-        image : Joi.string().allow("", null)
-    }).required()
-})
+        price : Joi.alternatives().try(Joi.string(), Joi.number()).required(),
+        image : Joi.string().allow("", null),
+        categories: Joi.array().items(Joi.string()).optional(),
+        amenities: Joi.array().items(Joi.string()).optional()
+    }).unknown(true)
+}).unknown(true)
 
 module.exports.reviewSchema = Joi.object({
     review: Joi.object({

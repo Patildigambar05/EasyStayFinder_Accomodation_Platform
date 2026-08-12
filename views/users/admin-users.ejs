@@ -1,0 +1,65 @@
+<% layout('/layouts/boilerplate') %>
+<div class="container mt-4">
+  <h2>Users</h2>
+  <form class="row g-2 mb-3" method="GET" action="/admin/users">
+    <div class="col-auto">
+      <input type="text" name="q" class="form-control" placeholder="Search" value="<%= q || '' %>">
+    </div>
+    <div class="col-auto">
+      <select name="role" class="form-select">
+        <option value="">All Roles</option>
+        <option value="owner" <%= role==='owner' ? 'selected' : '' %>>Owner</option>
+        <option value="guest" <%= role==='guest' ? 'selected' : '' %>>Guest</option>
+        <option value="admin" <%= role==='admin' ? 'selected' : '' %>>Admin</option>
+      </select>
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-primary">Filter</button>
+    </div>
+  </form>
+
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Verified</th>
+          <th>Suspended</th>
+          <th>Violations</th>
+          <th>Joined</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if(users && users.length>0){ %>
+          <% users.forEach(u => { %>
+            <tr>
+              <td><%= u.firstName %> <%= u.lastName %> (<%= u.username || '—' %>)</td>
+              <td><%= u.email %></td>
+              <td><%= u.role %></td>
+              <td><%= u.verified ? 'Yes' : 'No' %></td>
+              <td><%= u.isSuspended ? 'Yes' : 'No' %></td>
+              <td><%= u.violationCount || 0 %></td>
+              <td><%= new Date(u.createdAt).toLocaleDateString() %></td>
+              <td><a href="/admin/users/<%= u._id %>" class="btn btn-sm btn-outline-primary">View</a></td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr><td colspan="8" class="text-center">No users found</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if (total > perPage) { %>
+    <nav>
+      <ul class="pagination">
+        <% for(let p=1; p<=Math.ceil(total/perPage); p++){ %>
+          <li class="page-item <%= p===page ? 'active' : '' %>"><a class="page-link" href="/admin/users?page=<%= p %><%= role ? '&role='+role : '' %><%= q ? '&q='+q : '' %>"><%= p %></a></li>
+        <% } %>
+      </ul>
+    </nav>
+  <% } %>
+</div>

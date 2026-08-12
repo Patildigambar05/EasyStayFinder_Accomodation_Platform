@@ -1,0 +1,226 @@
+.react-vibe-search-root {
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.vibe-ai-search-panel {
+    border-radius: 34px;
+    background: linear-gradient(180deg, #fff, #fff7f7);
+    border: 1px solid #f1dfe0;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+.vibe-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.vibe-mode-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.vibe-mode-btn {
+    border: none;
+    background: transparent;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    color: #777;
+}
+
+.vibe-mode-btn.active {
+    background: var(--primary-color, #fe424d);
+    color: white;
+}
+
+.vibe-search-wrap {
+    padding: 0.5rem;
+}
+
+.vibe-input-shell {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 999px;
+    background: white;
+    border: 2px solid #ffe3e6;
+    padding: 0.55rem;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+}
+
+.vibe-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: clamp(1.15rem, 2vw, 1.6rem);
+    padding: 0.75rem 1rem;
+    min-height: 54px;
+    background: transparent;
+    color: #262626;
+}
+
+.vibe-search-input::placeholder {
+    color: #a9a9a9;
+}
+
+.vibe-search-submit {
+    min-height: 48px;
+    border: none;
+    border-radius: 999px;
+    background: var(--primary-color, #fe424d);
+    color: white;
+    padding: 0.8rem 1.8rem;
+    font-weight: 800;
+}
+
+.vibe-search-submit:disabled {
+    opacity: 0.75;
+}
+
+.vibe-skeleton-grid,
+.vibe-result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.vibe-skeleton-card {
+    padding: 0.8rem;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid #f1f1f1;
+    min-height: 250px;
+}
+
+.vibe-skeleton-image {
+    height: 150px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #eee, #f8f8f8, #eee);
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+.vibe-skeleton-line {
+    margin-top: 0.8rem;
+    height: 14px;
+    width: 80%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #eee, #f7f7f7, #eee);
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+.vibe-skeleton-line.short {
+    width: 55%;
+}
+
+.vibe-result-card {
+    border-radius: 24px;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #eef1f3;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.vibe-result-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.vibe-result-content {
+    padding: 1rem;
+}
+
+.vibe-result-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.vibe-result-head h3 {
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.vibe-price {
+    color: var(--primary-color, #fe424d);
+    font-weight: 800;
+    font-size: 0.88rem;
+}
+
+.vibe-location {
+    margin-top: 0.65rem;
+    margin-bottom: 0.3rem;
+    color: #444;
+    font-size: 0.86rem;
+}
+
+.vibe-amenities {
+    font-size: 0.78rem;
+    color: #767676;
+}
+
+.vibe-why-line {
+    margin-top: 0.7rem;
+    border-top: 1px solid #eee;
+    padding-top: 0.8rem;
+    color: #2d2d2d;
+}
+
+.vibe-why-label {
+    display: inline-block;
+    font-size: 0.74rem;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-color, #fe424d);
+    margin-right: 0.35rem;
+}
+
+.vibe-why-text {
+    font-size: 0.84rem;
+    color: #4c4c4c;
+    font-style: italic;
+}
+
+.vibe-view-link {
+    margin-top: 0.86rem;
+}
+
+.vibe-error-message {
+    margin-top: 1rem;
+    color: #a3242f;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.55; }
+}
+
+@media (max-width: 900px) {
+    .vibe-skeleton-grid,
+    .vibe-result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vibe-input-shell {
+        align-items: stretch;
+        flex-direction: column;
+        border-radius: 26px;
+    }
+
+    .vibe-search-input {
+        min-width: 100%;
+    }
+
+    .vibe-search-submit {
+        width: 100%;
+    }
+}

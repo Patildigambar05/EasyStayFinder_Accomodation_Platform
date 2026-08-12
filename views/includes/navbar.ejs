@@ -31,24 +31,58 @@
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
             <div class="navbar-nav">
                 <a class="nav-link" href="/listings">Explore</a>
-                
+                <% if(typeof currUser !== 'undefined' && currUser && currUser.role === 'owner') { %>
+                    <a class="nav-link" href="/listings/mylistings">My Listings</a>
+                <% } %>
             </div>
             <div class="navbar-nav ms-auto">
-                <form class="d-flex" role="search">
-                <input class="form-control me-2 search-inp" type="search" placeholder="Search destinations" />
+                <form class="d-flex" role="search" action="/listings/search" method="GET">
+                <input class="form-control me-2 search-inp" type="search" name="q" placeholder="Search " required />
                 <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
                 </form>
             </div>
-            <div class="navbar-nav ms-auto">
-                <a class="nav-link" href="/listings/new">Add your Home</a>  
-                <% if(!currUser) { %>
+            <div class="navbar-nav ms-auto align-items-center">
+                <% if(typeof currUser !== 'undefined' && currUser && currUser.role === 'owner') { %>
+                    <a class="nav-link" href="/owner/dashboard">My Homes</a>
+                    <a class="nav-link" href="/listings/new">Add Property</a>
+                <% } %>
+
+                <% if(typeof currUser === 'undefined' || !currUser) { %>
                     <a class="nav-link active" href="/signup"><b>Sign up</b></a>
                     <a class="nav-link" href="/login"><b>Login</b></a>
+                <% } else { %>
+                    <!-- Notification icon -->
+                    <a class="nav-link position-relative me-2" href="/notifications">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="notification-count position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"></span>
+                    </a>
+
+                    <!-- Profile dropdown -->
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center" style="width:36px;height:36px;font-weight:600;">
+                                <%= currUser.username ? currUser.username.charAt(0).toUpperCase() : 'U' %>
+                            </div>
+                            <span class="ms-2"><%= (typeof currUser !== 'undefined' && (currUser.username || currUser.firstName)) || '' %></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                            <li class="dropdown-item-text"><strong><%= currUser.firstName ? (currUser.firstName + ' ' + (currUser.lastName || '')) : currUser.username %></strong></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <% if(currUser.role === 'guest') { %>
+                                <li><a class="dropdown-item" href="/bookings">My Bookings</a></li>
+                            <% } else if(currUser.role === 'owner') { %>
+                                <li><a class="dropdown-item" href="/listings/mylistings">My Listings</a></li>
+                                <li><a class="dropdown-item" href="/owner/dashboard">Dashboard</a></li>
+                                <li><a class="dropdown-item" href="/owner/bookings">My Bookings</a></li>
+                            <% } %>
+                            <% if(currUser.role === 'admin') { %>
+                                <li><a class="dropdown-item" href="/admin/dashboard">Admin Panel</a></li>
+                            <% } %>
+                            <li><a class="dropdown-item" href="/profile">Profile</a></li>
+                            <li><a class="dropdown-item text-danger" href="/logout">Logout</a></li>
+                        </ul>
+                    </div>
                 <% } %>
-                <% if(currUser){ %>
-                    <a class="nav-link" href="/logout"><b>Logout</b></a>
-                <% } %>
-                  
             </div>
         </div>
     </div>

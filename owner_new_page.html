@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wanderLust</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/rating.css"/>
+</head>
+<body>
+    <style>
+    .search-btn{
+        background-color: #fe424d;
+        color: #fff;
+        border-radius: 25px;
+        padding: 0 1rem 0 1rem;
+    }
+    .search-btn:hover{
+        background-color: #fe424d;
+        color: #fff;
+    }
+    .search-btn i{
+        display: inline;
+        margin-right: 0.5rem;
+    }
+    .search-inp{
+        border-radius: 25px;
+        padding: 0.5rem 3rem 0.5rem 3rem;
+        font-size: 1rem;
+    }
+</style>
+
+
+<nav class="navbar navbar-expand-md bg-body-tertiary border-bottom sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+           
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav">
+                <a class="nav-link" href="/listings">Explore</a>
+                
+                    <a class="nav-link" href="/listings/mylistings">My Listings</a>
+                
+            </div>
+            <div class="navbar-nav ms-auto">
+                <form class="d-flex" role="search" action="/listings/search" method="GET">
+                <input class="form-control me-2 search-inp" type="search" name="q" placeholder="Search " required />
+                <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+                </form>
+            </div>
+            <div class="navbar-nav ms-auto align-items-center">
+                
+                    <a class="nav-link" href="/owner/dashboard">My Homes</a>
+                    <a class="nav-link" href="/listings/new">Add Property</a>
+                
+
+                
+                    <!-- Notification icon -->
+                    <a class="nav-link position-relative me-2" href="/notifications">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="notification-count position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"></span>
+                    </a>
+
+                    <!-- Profile dropdown -->
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center" style="width:36px;height:36px;font-weight:600;">
+                                O
+                            </div>
+                            <span class="ms-2">OwnerTestUser2</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                            <li class="dropdown-item-text"><strong>Owner Test</strong></li>
+                            <li><hr class="dropdown-divider"></li>
+                            
+                                <li><a class="dropdown-item" href="/listings/mylistings">My Listings</a></li>
+                                <li><a class="dropdown-item" href="/owner/dashboard">Dashboard</a></li>
+                                <li><a class="dropdown-item" href="/owner/bookings">My Bookings</a></li>
+                            
+                            
+                            <li><a class="dropdown-item" href="/profile">Profile</a></li>
+                            <li><a class="dropdown-item text-danger" href="/logout">Logout</a></li>
+                        </ul>
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <div class="container">
+        
+    <div class="alert alert-success alert-dismissible fade show col-6 offset-3" role="alert">
+    Welcome to WanderLust, you are logged in!
+    <button
+        type="button",
+        class="btn-close",
+        data-bs-dismiss="alert",
+        aria-label="Close"
+    >
+    </button>
+</div>
+
+
+
+
+
+        
+<div class="row mt-3">
+    <div class="col-8 offset-2" >
+<body>
+    <br>
+    <h2>Create new Listing  </h2>
+    <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data" onsubmit="console.log('Form submitted'); console.log('Form data:', new FormData(this));">
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" name="listing[title]" placeholder="Add a catcty title" class="form-control" required/>
+            <div class="invalid-feedback">Title should be valid</div>
+        </div>
+        <div class="mb-3">
+             <label for="description" class="form-label" >Description</label>
+            <textarea name="listing[description]" class="form-control" required></textarea>
+            <div class="invalid-feedback">please enter a short description</div>
+        </div> 
+        <div class="mb-3">
+            <label for="image" class="form-label">Upload Listing Image</label>
+            <input type="file" name="listing[image]" class="form-control" required>
+        </div> 
+       <div class="row">
+         <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">price</label>
+            <input  name="listing[price]" placeholder="1200" class="form-control" required>
+            <div class="invalid-feedback">Price should be valid</div>
+        </div>
+        <div class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input type="text" name="listing[country]" placeholder="India" class="form-control" required>
+            <div class="invalid-feedback">Country name should be valid</div>
+        </div>
+       </div>
+        <div class="mb-3">
+            <label for="location" class="form-label">Location</label>
+            <input type="text" name="listing[location]" placeholder="Mumbai, Maharashtra" class="form-control" required>
+            <div class="invalid-feedback">location should be valid</div>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Categories</label>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="beach" id="beach">
+                        <label class="form-check-label" for="beach">Beach</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="mountain" id="mountain">
+                        <label class="form-check-label" for="mountain">Mountain</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="city" id="city">
+                        <label class="form-check-label" for="city">City</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="countryside" id="countryside">
+                        <label class="form-check-label" for="countryside">Countryside</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="lake" id="lake">
+                        <label class="form-check-label" for="lake">Lake</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="forest" id="forest">
+                        <label class="form-check-label" for="forest">Forest</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="desert" id="desert">
+                        <label class="form-check-label" for="desert">Desert</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[categories][]" value="island" id="island">
+                        <label class="form-check-label" for="island">Island</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Amenities</label>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="wifi" id="wifi">
+                        <label class="form-check-label" for="wifi">WiFi</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="pool" id="pool">
+                        <label class="form-check-label" for="pool">Pool</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="parking" id="parking">
+                        <label class="form-check-label" for="parking">Parking</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="kitchen" id="kitchen">
+                        <label class="form-check-label" for="kitchen">Kitchen</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="ac" id="ac">
+                        <label class="form-check-label" for="ac">Air Conditioning</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="tv" id="tv">
+                        <label class="form-check-label" for="tv">TV</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="washer" id="washer">
+                        <label class="form-check-label" for="washer">Washer</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="gym" id="gym">
+                        <label class="form-check-label" for="gym">Gym</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="fireplace" id="fireplace">
+                        <label class="form-check-label" for="fireplace">Fireplace</label>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="listing[amenities][]" value="hot_tub" id="hot_tub">
+                        <label class="form-check-label" for="hot_tub">Hot Tub</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+        <button class="btn btn-dark add-btn mt-3">Add</button>
+        
+    </form>
+    <br>
+</body>
+</div>
+</div>
+</div>
+
+    <footer>
+    <div class="f-info">
+        <div class="f-info-socials"> 
+            <i class="fa-brands fa-square-facebook"></i>
+            <i class="fa-brands fa-square-instagram"></i>
+            <i class="fa-brands fa-linkedin"></i>
+        </div>
+        <div class="f-info-brand"> &copy; Wanderlust private Limited</div>
+        <div class="f-info-links">
+            <a href="/privacy">privacy</a>
+            &nbsp; &nbsp;
+            <a href="/terms">terms</a>
+        </div>
+    </div>
+</footer>
+<button class="scroll-to-top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/script.js"></script>
+    <script src="/js/booking.js"></script>
+    <script src="/js/effects.js"></script>
+</body>
+</html>

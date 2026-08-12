@@ -1,0 +1,80 @@
+<% layout('/layouts/boilerplate') %>
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8">
+      <h2>User Details</h2>
+      <dl class="row">
+        <dt class="col-sm-3">Name</dt>
+        <dd class="col-sm-9"><%= user.firstName %> <%= user.lastName %> (<%= user.username %>)</dd>
+
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9"><%= user.email %></dd>
+
+        <dt class="col-sm-3">Role</dt>
+        <dd class="col-sm-9"><%= user.role %></dd>
+
+        <dt class="col-sm-3">Verified</dt>
+        <dd class="col-sm-9"><%= user.verified ? 'Yes' : 'No' %></dd>
+
+        <dt class="col-sm-3">Suspended</dt>
+        <dd class="col-sm-9"><%= user.isSuspended ? `Yes until ${new Date(user.suspendedUntil).toLocaleString()}` : 'No' %></dd>
+
+        <dt class="col-sm-3">Violations</dt>
+        <dd class="col-sm-9"><%= user.violationCount || 0 %></dd>
+      </dl>
+
+      <h4>Listings</h4>
+      <% if(listings && listings.length>0){ %>
+        <ul>
+          <% listings.forEach(l => { %>
+            <li><a href="/listings/<%= l._id %>"><%= l.title %></a> — <%= l.location %></li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p>No listings</p>
+      <% } %>
+
+      <h4>Bookings</h4>
+      <% if(bookings && bookings.length>0){ %>
+        <ul>
+          <% bookings.forEach(b => { %>
+            <li><a href="/listings/<%= b.listing._id %>"><%= b.listing.title %></a> — <%= new Date(b.checkIn).toLocaleDateString() %> to <%= new Date(b.checkOut).toLocaleDateString() %></li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p>No bookings</p>
+      <% } %>
+
+      <h4>Admin Actions</h4>
+      <form action="/admin/users/<%= user._id %>/suspend" method="POST" class="mb-2">
+        <div class="row g-2 align-items-center">
+          <div class="col-auto">
+            <input type="number" name="days" class="form-control" placeholder="Days" value="7" required>
+          </div>
+          <div class="col-auto">
+            <input type="text" name="reason" class="form-control" placeholder="Reason">
+          </div>
+          <div class="col-auto">
+            <button class="btn btn-warning">Suspend</button>
+          </div>
+        </div>
+      </form>
+
+      <form action="/admin/users/<%= user._id %>/unsuspend" method="POST">
+        <button class="btn btn-secondary">Unsuspend</button>
+      </form>
+    </div>
+    <div class="col-md-4">
+      <h4>Audit Log</h4>
+      <% if(auditLogs && auditLogs.length>0){ %>
+        <ul class="list-group">
+          <% auditLogs.forEach(a => { %>
+            <li class="list-group-item small"><strong><%= a.action %></strong> by <%= a.adminId ? a.adminId.username : 'admin' %> — <%= new Date(a.createdAt).toLocaleString() %><br><%= a.reason || '' %></li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p>No admin actions recorded</p>
+      <% } %>
+    </div>
+  </div>
+</div>

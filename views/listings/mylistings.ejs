@@ -1,0 +1,253 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+    .filter:hover{
+        opacity: 1;
+        cursor: pointer;
+    }
+    .filter p{
+        font-size: 0.8rem;
+    }
+    .tax-info{
+        display: none;
+    }
+    .tax-toggle{
+        border: 1px solid black;
+        border-radius: 1rem;
+        height: 3.25rem;
+        padding: 1rem;
+        margin-left: 2rem;
+        display: flex;
+        align-items: center;
+    }
+    .owner-actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+    .listing-card {
+        transition: transform 0.2s;
+    }
+    .listing-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .ai-tools { border-top: 1px solid #f1e3e3; margin-top: 1rem; padding-top: 1rem; }
+    .ai-tool-card { background: #fffaf8; border: 1px solid #f2d9d6; border-radius: 0.9rem; margin-top: 0.75rem; padding: 0.85rem; }
+    .ai-tool-title { color: var(--secondary-color, #222); font-size: 0.88rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .vibe-tags-preview { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.65rem; }
+    .vibe-tag-pill { background: #feecef; border: 1px solid #fed1d7; border-radius: 999px; color: var(--primary-color, #fe424d); display: inline-flex; font-size: 0.72rem; font-weight: 700; padding: 0.24rem 0.6rem; }
+    .ai-tool-message { font-size: 0.8rem; margin: 0.45rem 0 0; }
+    .ai-pricing-card[hidden], .ai-vibe-review[hidden] { display: none; }
+</style>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>My Properties</h1>
+        <div>
+            <a href="/owner/dashboard" class="btn btn-outline-secondary me-2">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="/listings/new" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Add New Property
+            </a>
+        </div>
+    </div>
+
+    <% if(allListings && allListings.length > 0) { %>
+        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+            <% for(let listing of allListings){ %>
+                <div class="col mb-4">
+                    <div class="card listing-card h-100">
+                        <img src="<%= listing.image.url %>" class="card-img-top" alt="listing image" style="height: 20rem;">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title"><%= listing.title %></h5>
+                            <p class="card-text flex-grow-1">
+                                <strong>₹<%= listing.price.toLocaleString("en-IN") %> / night</strong><br>
+                                <small class="text-muted"><%= listing.location %>, <%= listing.country %></small>
+                            </p>
+
+                            <% if(listing.categories && listing.categories.length > 0) { %>
+                                <div class="mb-2">
+                                    <small class="text-muted">Categories:</small>
+                                    <% listing.categories.forEach(category => { %>
+                                        <span class="badge bg-secondary me-1"><%= category %></span>
+                                    <% }) %>
+                                </div>
+                            <% } %>
+
+                            <% if(listing.amenities && listing.amenities.length > 0) { %>
+                                <div class="mb-3">
+                                    <small class="text-muted">Amenities:</small>
+                                    <% listing.amenities.forEach(amenity => { %>
+                                        <span class="badge bg-info me-1"><%= amenity %></span>
+                                    <% }) %>
+                                </div>
+                            <% } %>
+
+                            <section class="ai-tools" aria-label="AI listing tools">
+                                <button type="button" class="btn btn-outline-dark btn-sm ai-generate-vibes" data-listing-id="<%= listing._id %>">
+                                    <i class="fas fa-wand-magic-sparkles"></i> Enhance with AI
+                                </button>
+                                <div class="ai-tool-card ai-vibe-review" data-listing-id="<%= listing._id %>" hidden>
+                                    <p class="ai-tool-title">Review AI vibe tags</p>
+                                    <div class="vibe-tags-preview" aria-live="polite"></div>
+                                    <label class="form-label small mb-1">Edit tags (comma-separated)</label>
+                                    <input type="text" class="form-control form-control-sm ai-vibe-input" aria-label="Edit AI vibe tags">
+                                    <div class="d-flex gap-2 mt-2">
+                                        <button type="button" class="btn btn-primary btn-sm ai-save-vibes">Accept &amp; save</button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm ai-regenerate-vibes">Regenerate</button>
+                                    </div>
+                                    <p class="ai-tool-message" role="status"></p>
+                                </div>
+
+                                <button type="button" class="btn btn-outline-dark btn-sm mt-2 ai-get-pricing" data-listing-id="<%= listing._id %>">
+                                    <i class="fas fa-chart-line"></i> Get pricing suggestion
+                                </button>
+                                <div class="ai-tool-card ai-pricing-card" data-listing-id="<%= listing._id %>" hidden>
+                                    <p class="ai-tool-title">Pricing suggestion</p>
+                                    <p class="ai-pricing-text mb-2" aria-live="polite"></p>
+                                    <button type="button" class="btn btn-primary btn-sm ai-apply-price" disabled>Apply suggested price</button>
+                                    <p class="ai-tool-message" role="status"></p>
+                                </div>
+                            </section>
+
+                            <div class="owner-actions mt-auto">
+                                <a href="/listings/<%= listing._id %>" class="btn btn-outline-primary btn-sm flex-fill">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                                <a href="/listings/<%= listing._id %>/edit" class="btn btn-outline-secondary btn-sm flex-fill">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this listing?')">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    <% } else { %>
+        <div class="text-center mt-5">
+            <i class="fas fa-home fa-4x text-muted mb-3"></i>
+            <h3 class="text-muted">No properties listed yet</h3>
+            <p class="text-muted">Start by adding your first property to earn from your space.</p>
+            <a href="/listings/new" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus"></i> Add Your First Property
+            </a>
+        </div>
+    <% } %>
+</div>
+
+<script>
+    const aiEndpoint = (listingId, action) => `/api/listings/${listingId}/${action}`;
+
+    function getToolCard(button, selector) {
+        return document.querySelector(`${selector}[data-listing-id="${button.dataset.listingId}"]`);
+    }
+
+    function setButtonLoading(button, loading, label) {
+        button.disabled = loading;
+        if (loading) {
+            button.dataset.originalLabel = button.innerHTML;
+            button.textContent = label;
+        } else if (button.dataset.originalLabel) {
+            button.innerHTML = button.dataset.originalLabel;
+        }
+    }
+
+    function renderTags(card, tags) {
+        const preview = card.querySelector('.vibe-tags-preview');
+        preview.replaceChildren();
+        tags.forEach(tag => {
+            const pill = document.createElement('span');
+            pill.className = 'vibe-tag-pill';
+            pill.textContent = tag;
+            preview.appendChild(pill);
+        });
+        card.querySelector('.ai-vibe-input').value = tags.join(', ');
+    }
+
+    async function generateVibes(button) {
+        const card = getToolCard(button, '.ai-vibe-review');
+        const message = card.querySelector('.ai-tool-message');
+        card.hidden = false;
+        message.textContent = '';
+        setButtonLoading(button, true, 'Generating…');
+        try {
+            const response = await fetch(aiEndpoint(button.dataset.listingId, 'generate-vibe-tags'), { method: 'POST' });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Could not generate tags');
+            card.dataset.guestFitScore = JSON.stringify(result.guestFitScore || {});
+            renderTags(card, result.vibeTags || []);
+            message.textContent = 'Review, edit, or regenerate these tags before saving.';
+        } catch (error) {
+            message.textContent = error.message;
+        } finally {
+            setButtonLoading(button, false);
+        }
+    }
+
+    document.querySelectorAll('.ai-generate-vibes').forEach(button => button.addEventListener('click', () => generateVibes(button)));
+    document.querySelectorAll('.ai-regenerate-vibes').forEach(button => {
+        button.addEventListener('click', () => generateVibes(document.querySelector(`.ai-generate-vibes[data-listing-id="${button.closest('.ai-vibe-review').dataset.listingId}"]`)));
+    });
+
+    document.querySelectorAll('.ai-save-vibes').forEach(button => button.addEventListener('click', async () => {
+        const card = button.closest('.ai-vibe-review');
+        const message = card.querySelector('.ai-tool-message');
+        const tags = card.querySelector('.ai-vibe-input').value.split(',').map(tag => tag.trim()).filter(Boolean);
+        if (!tags.length) { message.textContent = 'Add at least one vibe tag before saving.'; return; }
+        setButtonLoading(button, true, 'Saving…');
+        try {
+            const response = await fetch(aiEndpoint(card.dataset.listingId, 'ai-details'), {
+                method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ vibeTags: tags, guestFitScore: JSON.parse(card.dataset.guestFitScore || '{}') })
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Could not save tags');
+            renderTags(card, result.listing.vibeTags);
+            message.textContent = 'Vibe tags saved.';
+        } catch (error) { message.textContent = error.message; } finally { setButtonLoading(button, false); }
+    }));
+
+    document.querySelectorAll('.ai-get-pricing').forEach(button => button.addEventListener('click', async () => {
+        const card = getToolCard(button, '.ai-pricing-card');
+        const message = card.querySelector('.ai-tool-message');
+        const applyButton = card.querySelector('.ai-apply-price');
+        card.hidden = false; message.textContent = ''; applyButton.disabled = true;
+        setButtonLoading(button, true, 'Checking…');
+        try {
+            const response = await fetch(aiEndpoint(button.dataset.listingId, 'pricing-suggestion'));
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Could not get a pricing suggestion');
+            card.querySelector('.ai-pricing-text').textContent = result.aiSuggestion?.explanation || 'No recommendation is available.';
+            if (Number.isFinite(result.suggestedPrice)) {
+                applyButton.dataset.suggestedPrice = result.suggestedPrice;
+                applyButton.disabled = false;
+                applyButton.textContent = `Apply suggested price (₹${Number(result.suggestedPrice).toLocaleString('en-IN')})`;
+            } else message.textContent = 'More comparable listings are needed before a price can be applied.';
+        } catch (error) { message.textContent = error.message; } finally { setButtonLoading(button, false); }
+    }));
+
+    document.querySelectorAll('.ai-apply-price').forEach(button => button.addEventListener('click', async () => {
+        const card = button.closest('.ai-pricing-card');
+        const message = card.querySelector('.ai-tool-message');
+        setButtonLoading(button, true, 'Applying…');
+        try {
+            const response = await fetch(aiEndpoint(card.dataset.listingId, 'ai-details'), {
+                method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ price: Number(button.dataset.suggestedPrice) })
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Could not apply price');
+            const price = Number(result.listing.price).toLocaleString('en-IN');
+            const priceText = card.closest('.card-body').querySelector('p.card-text strong');
+            if (priceText) priceText.textContent = `₹${price} / night`;
+            message.textContent = 'Suggested price applied.';
+        } catch (error) { message.textContent = error.message; } finally { setButtonLoading(button, false); }
+    }));
+</script>

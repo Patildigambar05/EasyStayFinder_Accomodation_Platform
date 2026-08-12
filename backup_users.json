@@ -1,0 +1,50 @@
+[
+  {
+    "_id": "68e939d67cad7cb42ff0ed2a",
+    "email": "demo@gmail.com",
+    "username": "demo",
+    "__v": 0
+  },
+  {
+    "_id": "68ecf93d4df82e63c324fd20",
+    "email": "tushartds06@gmail.com",
+    "username": "Tushar",
+    "__v": 0
+  },
+  {
+    "_id": "68edd1a892c52fbbb916a209",
+    "email": "patilmanav5295@gmail.com",
+    "username": "manav patil",
+    "__v": 0
+  },
+  {
+    "_id": "68edd1c792c52fbbb916a213",
+    "email": "np5295@gmail.com",
+    "username": "nayan",
+    "__v": 0
+  },
+  {
+    "_id": "68edd3a692c52fbbb916a224",
+    "email": "digambar05@gmail.com",
+    "username": "digambar",
+    "__v": 0
+  },
+  {
+    "_id": "68ee12b7f8cd89901c9979b2",
+    "email": "harshalpatil05@gmail.com",
+    "username": "Harshal",
+    "__v": 0
+  },
+  {
+    "_id": "690f730c6f3ddcdf8bb0faf6",
+    "email": "demo3@gmail.com",
+    "username": "demo3",
+    "__v": 0
+  },
+  {
+    "_id": "690f77c0033e1d3db5a85778",
+    "email": "demo4@gmail.com",
+    "username": "demo4",
+    "__v": 0
+  }
+]

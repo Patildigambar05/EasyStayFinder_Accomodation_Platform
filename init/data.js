@@ -10,6 +10,8 @@ const sampleListings = [
     price: 1500,
     location: "Malibu",
     country: "United States",
+    categories: ["beach"],
+    amenities: ["wifi", "pool", "kitchen"]
   },
   {
     title: "Modern Loft in Downtown",
@@ -22,6 +24,8 @@ const sampleListings = [
     price: 1200,
     location: "New York City",
     country: "United States",
+    categories: ["city"],
+    amenities: ["wifi", "ac", "kitchen"]
   },
   {
     title: "Mountain Retreat",
@@ -34,6 +38,8 @@ const sampleListings = [
     price: 1000,
     location: "Aspen",
     country: "United States",
+    categories: ["mountain"],
+    amenities: ["fireplace", "kitchen"]
   },
   {
     title: "Historic Villa in Tuscany",
@@ -46,6 +52,8 @@ const sampleListings = [
     price: 2500,
     location: "Florence",
     country: "Italy",
+    categories: ["countryside"],
+    amenities: ["pool", "kitchen", "parking"]
   },
   {
     title: "Secluded Treehouse Getaway",
@@ -58,6 +66,8 @@ const sampleListings = [
     price: 800,
     location: "Portland",
     country: "United States",
+    categories: ["forest"],
+    amenities: ["wifi", "kitchen"]
   },
   {
     title: "Beachfront Paradise",
@@ -70,6 +80,8 @@ const sampleListings = [
     price: 2000,
     location: "Cancun",
     country: "Mexico",
+    categories: ["beach"],
+    amenities: ["pool", "wifi", "ac", "tv"]
   },
   {
     title: "Rustic Cabin by the Lake",
@@ -82,6 +94,8 @@ const sampleListings = [
     price: 900,
     location: "Lake Tahoe",
     country: "United States",
+    categories: ["lake"],
+    amenities: ["fireplace", "kitchen", "parking"]
   },
   {
     title: "Luxury Penthouse with City Views",

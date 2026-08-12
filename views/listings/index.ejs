@@ -27,60 +27,95 @@
         .tax-info{
             display: none;
         }
-        .tax-toggle{
-            border: 1px solid black;
-            border-radius: 1rem;
-            height: 3.25rem;
-            padding: 1rem;
-            margin-left: 2rem;
-            display: flex;
-            align-items: center;
+        .filter.active{
+            background-color: #007bff;
+            color: white;
+            border-radius: 0.5rem;
         }
     </style>
         <div id="filters">
-            <div class="filter">
-                <div><i class="fa-solid fa-fire"></i></div>
-                <p>Trending</p>
-            </div>
-            <div class="filter">
-                <div><i class="fa-solid fa-bed"></i></div>
-                <p>Rooms</p>
-            </div>
-            <div class="filter">
-                <div><i class="fa-solid fa-mountain-city"></i></div>
-                <p>Iconic Cities</p>
-            </div>
-            <div class="filter">
-                <div><i class="fa-solid fa-mountain-sun"></i></div>
-                <p>Mountains</p>
-            </div>
-            <div class="filter">
-                <div><i class="fa-brands fa-fort-awesome"></i></div>
-                <p>Castals</p>
-            </div>
-            <div class="filter">
-                <div><i class="fa-solid fa-person-swimming"></i></div>
-                <p>Amazing pools</p>
-            </div>
-            <div class="filter">
-                <div><i class="fa-solid fa-cow"></i></div>
-                <p>Farms</p>
-            </div>
-            <div class="filter">
-                <div><i class="fa-solid fa-campground"></i></div>
-                <p>Camping</p>
-            </div>
-            <div class="filter">
-                <div><i class="fa-brands fa-galactic-republic"></i></div>
-                <p>Arctic</p>
-            </div>
-            <div class="filter">
-                <div><i class="fa-solid fa-igloo"></i></div>
-                <p>Dome</p>
-            </div>
-            <div class="filter">
-                <div><i class="fa-solid fa-ship"></i></div>
-                <p>Boats</p>
+            <div class="d-flex flex-wrap align-items-center">
+                <!-- Clear All Filters Button -->
+                <div class="filter me-3 clear-filters" onclick="clearAllFilters()" style="background-color: #dc3545; color: white;">
+                    <i class="fas fa-times"></i>
+                    <p>Clear Filters</p>
+                </div>
+
+                <!-- Categories -->
+                <div class="filter me-3 category-filter" data-category="beach" onclick="toggleFilter('category', 'beach')">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <p>Beach</p>
+                </div>
+                <div class="filter me-3 category-filter" data-category="mountain" onclick="toggleFilter('category', 'mountain')">
+                    <i class="fas fa-mountain"></i>
+                    <p>Mountain</p>
+                </div>
+                <div class="filter me-3 category-filter" data-category="city" onclick="toggleFilter('category', 'city')">
+                    <i class="fas fa-city"></i>
+                    <p>City</p>
+                </div>
+                <div class="filter me-3 category-filter" data-category="countryside" onclick="toggleFilter('category', 'countryside')">
+                    <i class="fas fa-tree"></i>
+                    <p>Countryside</p>
+                </div>
+                <div class="filter me-3 category-filter" data-category="lake" onclick="toggleFilter('category', 'lake')">
+                    <i class="fas fa-water"></i>
+                    <p>Lake</p>
+                </div>
+                <div class="filter me-3 category-filter" data-category="forest" onclick="toggleFilter('category', 'forest')">
+                    <i class="fas fa-leaf"></i>
+                    <p>Forest</p>
+                </div>
+                <div class="filter me-3 category-filter" data-category="desert" onclick="toggleFilter('category', 'desert')">
+                    <i class="fas fa-sun"></i>
+                    <p>Desert</p>
+                </div>
+                <div class="filter me-3 category-filter" data-category="island" onclick="toggleFilter('category', 'island')">
+                    <i class="fas fa-island-tropical"></i>
+                    <p>Island</p>
+                </div>
+                
+                <!-- Amenities -->
+                <div class="filter me-3 amenity-filter" data-amenity="wifi" onclick="toggleFilter('amenity', 'wifi')">
+                    <i class="fas fa-wifi"></i>
+                    <p>WiFi</p>
+                </div>
+                <div class="filter me-3 amenity-filter" data-amenity="pool" onclick="toggleFilter('amenity', 'pool')">
+                    <i class="fas fa-swimming-pool"></i>
+                    <p>Pool</p>
+                </div>
+                <div class="filter me-3 amenity-filter" data-amenity="parking" onclick="toggleFilter('amenity', 'parking')">
+                    <i class="fas fa-parking"></i>
+                    <p>Parking</p>
+                </div>
+                <div class="filter me-3 amenity-filter" data-amenity="kitchen" onclick="toggleFilter('amenity', 'kitchen')">
+                    <i class="fas fa-utensils"></i>
+                    <p>Kitchen</p>
+                </div>
+                <div class="filter me-3 amenity-filter" data-amenity="ac" onclick="toggleFilter('amenity', 'ac')">
+                    <i class="fas fa-snowflake"></i>
+                    <p>AC</p>
+                </div>
+                <div class="filter me-3 amenity-filter" data-amenity="tv" onclick="toggleFilter('amenity', 'tv')">
+                    <i class="fas fa-tv"></i>
+                    <p>TV</p>
+                </div>
+                <div class="filter me-3 amenity-filter" data-amenity="washer" onclick="toggleFilter('amenity', 'washer')">
+                    <i class="fas fa-tshirt"></i>
+                    <p>Washer</p>
+                </div>
+                <div class="filter me-3 amenity-filter" data-amenity="gym" onclick="toggleFilter('amenity', 'gym')">
+                    <i class="fas fa-dumbbell"></i>
+                    <p>Gym</p>
+                </div>
+                <div class="filter me-3 amenity-filter" data-amenity="fireplace" onclick="toggleFilter('amenity', 'fireplace')">
+                    <i class="fas fa-fire"></i>
+                    <p>Fireplace</p>
+                </div>
+                <div class="filter me-3 amenity-filter" data-amenity="hot_tub" onclick="toggleFilter('amenity', 'hot_tub')">
+                    <i class="fas fa-hot-tub"></i>
+                    <p>Hot Tub</p>
+                </div>
             </div>
 
             <div class="tax-toggle">
@@ -92,6 +127,19 @@
             
 
         </div>
+        <% if (currUser) { %>
+            <section class="recommendations-section" aria-labelledby="recommendations-title">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <h2 id="recommendations-title">Recommended for you</h2>
+                        <p class="text-muted mb-0">Based on the stays and places you’ve saved.</p>
+                    </div>
+                </div>
+                <div id="recommendations-row" class="recommendations-row" aria-live="polite">
+                    <p class="text-muted mb-0">Finding stays that match your vibe…</p>
+                </div>
+            </section>
+        <% } %>
         <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
             <% for(let listing of allListings){ %>
                  <a href="/listings/<%= listing._id %>" class="listing-link">
@@ -104,6 +152,13 @@
                             &#8377; <%= listing.price.toLocaleString("en-IN") %> / night
                             <i class="tax-info">&nbsp; &nbsp; +18% GST</i>
                         </p>
+                        <% if(listing.vibeTags && listing.vibeTags.length > 0){ %>
+                            <div class="vibe-tags-inline">
+                                <% for(let tag of listing.vibeTags){ %>
+                                    <span class="vibe-tag-pill"><%= tag %></span>
+                                <% } %>
+                            </div>
+                        <% } %>
                     </div>
                 </div>
                 </a>
@@ -124,6 +179,129 @@
                     }
                 }
             })
+
+            // Filter toggle functionality
+            function toggleFilter(type, value) {
+                const urlParams = new URLSearchParams(window.location.search);
+                
+                // Get current values
+                let currentCategories = urlParams.getAll('category');
+                let currentAmenities = urlParams.getAll('amenity');
+                
+                if (type === 'category') {
+                    // Toggle category selection
+                    if (currentCategories.includes(value)) {
+                        // Remove if already selected
+                        currentCategories = currentCategories.filter(cat => cat !== value);
+                    } else {
+                        // Add if not selected
+                        currentCategories.push(value);
+                    }
+                    
+                    // Update URL parameters
+                    urlParams.delete('category');
+                    currentCategories.forEach(cat => urlParams.append('category', cat));
+                    
+                } else if (type === 'amenity') {
+                    // Toggle amenity selection
+                    if (currentAmenities.includes(value)) {
+                        // Remove if already selected
+                        currentAmenities = currentAmenities.filter(amenity => amenity !== value);
+                    } else {
+                        // Add if not selected
+                        currentAmenities.push(value);
+                    }
+                    
+                    // Update URL parameters
+                    urlParams.delete('amenity');
+                    currentAmenities.forEach(amenity => urlParams.append('amenity', amenity));
+                }
+                
+                // Remove price filters when category/amenity filters are applied
+                urlParams.delete('minPrice');
+                urlParams.delete('maxPrice');
+                
+                window.location.href = '/listings?' + urlParams.toString();
+            }
+
+            function clearAllFilters() {
+                window.location.href = '/listings';
+            }
+
+            // Highlight active filters
+            const urlParams = new URLSearchParams(window.location.search);
+            const activeCategories = urlParams.getAll('category');
+            const activeAmenities = urlParams.getAll('amenity');
+            
+            // Highlight active categories
+            activeCategories.forEach(category => {
+                const categoryFilter = document.querySelector(`.category-filter[data-category="${category}"]`);
+                if (categoryFilter) {
+                    categoryFilter.classList.add('active');
+                }
+            });
+            
+            // Highlight active amenities
+            activeAmenities.forEach(amenity => {
+                const amenityFilter = document.querySelector(`.amenity-filter[data-amenity="${amenity}"]`);
+                if (amenityFilter) {
+                    amenityFilter.classList.add('active');
+                }
+            });
+
+            <% if (currUser) { %>
+            const recommendationsRow = document.getElementById('recommendations-row');
+
+            function createRecommendationCard(listing) {
+                const link = document.createElement('a');
+                link.className = 'recommendation-card';
+                link.href = `/listings/${listing._id}`;
+
+                const image = document.createElement('img');
+                image.src = listing.image?.url || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80';
+                image.alt = listing.title || 'Recommended listing';
+                link.appendChild(image);
+
+                const content = document.createElement('div');
+                content.className = 'recommendation-card-content';
+                const title = document.createElement('h3');
+                title.textContent = listing.title;
+                const location = document.createElement('p');
+                location.className = 'recommendation-location';
+                location.textContent = `${listing.location}, ${listing.country}`;
+                const price = document.createElement('p');
+                price.className = 'recommendation-price';
+                price.textContent = `₹${Number(listing.price || 0).toLocaleString('en-IN')} / night`;
+                content.append(title, location, price);
+
+                if (Array.isArray(listing.vibeTags) && listing.vibeTags.length) {
+                    const tags = document.createElement('div');
+                    tags.className = 'recommendation-tags';
+                    listing.vibeTags.slice(0, 3).forEach(tag => {
+                        const pill = document.createElement('span');
+                        pill.className = 'vibe-tag-pill';
+                        pill.textContent = tag;
+                        tags.appendChild(pill);
+                    });
+                    content.appendChild(tags);
+                }
+                link.appendChild(content);
+                return link;
+            }
+
+            fetch('/api/recommendations')
+                .then(response => response.ok ? response.json() : Promise.reject(new Error('Unable to load recommendations')))
+                .then(({ recommendations }) => {
+                    recommendationsRow.replaceChildren();
+                    if (!recommendations.length) {
+                        recommendationsRow.textContent = 'Save places or complete a stay to receive personalized recommendations.';
+                        recommendationsRow.classList.add('text-muted');
+                        return;
+                    }
+                    recommendations.forEach(listing => recommendationsRow.appendChild(createRecommendationCard(listing)));
+                })
+                .catch(() => { recommendationsRow.textContent = 'Recommendations are unavailable right now.'; });
+            <% } %>
         </script>
 
 
